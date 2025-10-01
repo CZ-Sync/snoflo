@@ -1,5 +1,43 @@
-# targets include
-# snotel metrics
-# climate metrics
-# flow metrics
-# validation - across snow metrics from daymet/snotel
+
+# Source the function files used by targets in this recipe file
+source('03_metrics/PIPELINE_ME/helperFunctions_extractStreamflowSignatureValuesAndTrends.R')
+
+p3 <- list(
+  
+  ##### Extract streamflow signatures #####
+  
+  ###### Download preprocessed data from Google Drive ######
+  
+  tar_target(p3_streamflow_data_parquet, {
+    out_file <- '03_metrics/tmp/streamflow_data.parquet'
+    drive_download('20_Preprocessed/combined_streamflow_data.parquet',
+                   path = out_file)
+    return(out_file)
+  }, format = 'file'),
+  
+  tar_target(p3_watershed_metadata_csv, {
+    out_file <- '03_metrics/tmp/watershed_metadata.csv'
+    drive_download('20_Preprocessed/combined_watershed_metadata.csv',
+                   path = out_file)
+    return(out_file)
+  }, format = 'file'),
+  
+  ###### Process streamflow signatures ######
+  
+  tar_target(p3_streamflow_signatures,
+             process_signatures_from_parquet(
+               parquet_file_path = p3_streamflow_data_parquet,
+               metadata_file_path = p3_watershed_metadata_csv,
+               output_file = '03_metrics/out/streamflowSignature_summaryData.csv',
+               min_Q_value_and_days = c(0.0001, 30), # what is the minimum number of day that must exceed some minimum q (in mm) per WY in order to include a WY for analysis?
+               min_num_years = 20, # what is the minimum number of "good" WYs in order to include a watershed for analysis?
+               min_frac_good_data = 0.95 # what % of days in a WY must non-NA in order to include a WY for analysis?
+             ))
+  
+  ##### Snotel metrics #####
+  
+  ##### Climate metrics #####
+
+  ##### Validation - across snow metrics from daymet/snotel #####
+  
+)
