@@ -1,25 +1,5 @@
-require(data.table)     # for fread
-require(lubridate)		# for dates
-require(dataRetrieval)	# for USGS hydro data
-require(tidyhydat)		# for canadian hydro data
-require(lfstat)			# for the baseflow() function for calculating DFIs
-require(hddtools) 		# for grdc catalogue and some summary data; actual grdc daily data must be downloaded separately and stored locally; need to check again later
-require(segmented)		# for breakpoint analysis
-require(mblm) 			# for theil sen regression
-#require(hydrostats)		# for LH13 baseflow separation
-#require(FlowScreen)		# for bf_oneparam, bf_eckhardt, and bf_boughton
-require(magrittr)
-require(zyp)
-require(dplyr)
-require(tibble)
-require(sf)
-sf::sf_use_s2(FALSE)
-require(ecmwfr)  # For accessing ERA5 data
-require(terra)   # For spatial operations
-require(ncdf4)
 
-
-
+# From Arik Tashie
 
 #########################################################################################
 #########################################################################################
@@ -37,10 +17,10 @@ process_signatures_from_parquet <- function(
     min_frac_good_data = 0.9  # NEW PARAMETER for filter 2b
 ) {
   
-  # Load required libraries
-  require(arrow)
-  require(data.table)
-  require(lubridate)
+  # # Load required libraries
+  # require(arrow)
+  # require(data.table)
+  # require(lubridate)
   
   cat("Reading parquet file and metadata...\n")
   
@@ -324,7 +304,7 @@ process_signatures_from_parquet <- function(
     cat("No gages were successfully processed.\n")
   }
   
-  return(summary_output)
+  return(output_file)
 }
 
 
@@ -333,11 +313,11 @@ process_signatures_from_parquet <- function(
 #########################################################################################
 #########################################################################################
 # SECTION 1: STATISTICAL PROCESSING FUNCTION
-             # THE STATS / SIGNALS / TRENDS DEFINED IN THIS FUNCITON WILL BE APPLIED TO ALL SIGNATURES
+# THE STATS / SIGNALS / TRENDS DEFINED IN THIS FUNCITON WILL BE APPLIED TO ALL SIGNATURES
 #########################################################################################
 #########################################################################################
 
-  # helper function that receives a time series and outputs summary metrics (trends, averages, etc.)
+# helper function that receives a time series and outputs summary metrics (trends, averages, etc.)
 generate_stats <- function(data, value_cols = NULL, year_col = "year", min_rows = 3) {
   # Check if zyp package is available
   if (!requireNamespace("zyp", quietly = TRUE)) {
@@ -428,7 +408,7 @@ generate_stats <- function(data, value_cols = NULL, year_col = "year", min_rows 
 #########################################################################################
 #########################################################################################
 # SECTION 2: STREAMFLOW SIGNATURES
-             # DEFINE EACH SET OF SIGNATURES THAT WE WISH TO EXTRACT
+# DEFINE EACH SET OF SIGNATURES THAT WE WISH TO EXTRACT
 #########################################################################################
 #########################################################################################
 
@@ -1845,9 +1825,3 @@ calculate_water_year_info <- function(dates) {
   
   return(list(water_year = water_years, dowy = dowy))
 }
-
-
-
-
-
-
