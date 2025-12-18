@@ -7,7 +7,8 @@ tar_option_set(
     'arrow',
     'data.table',
     'googledrive',
-    'tidyverse'
+    'tidyverse',
+    'zyp'
   ),
   workspace_on_error = TRUE,
   # this is the default, set to "none" if you don't want anything saved

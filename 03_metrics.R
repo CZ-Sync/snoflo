@@ -1,6 +1,6 @@
 
 # Source the function files used by targets in this recipe file
-source('03_metrics/PIPELINE_ME/helperFunctions_extractStreamflowSignatureValuesAndTrends.R')
+source('03_metrics/src/process_signatures_from_parquet.R')
 
 p3 <- list(
   
