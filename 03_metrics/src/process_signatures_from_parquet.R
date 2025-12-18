@@ -304,7 +304,7 @@ process_signatures_from_parquet <- function(
     cat("No gages were successfully processed.\n")
   }
   
-  return(summary_output)
+  return(output_file)
 }
 
 

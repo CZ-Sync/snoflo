@@ -29,15 +29,15 @@ p3 <- list(
   #   1. This currently saves a file AND returns an object. Should only do one thing
   #   2. This function is a wrapper for everything - and is doing a little too 
   #   much for a single target. Should split apart.
-  tar_target(p3_streamflow_signatures,
+  tar_target(p3_streamflow_signatures_csv,
              process_signatures_from_parquet(
                parquet_file_path = p3_streamflow_data_parquet,
                metadata_file_path = p3_watershed_metadata_csv,
                output_file = '03_metrics/out/streamflowSignature_summaryData.csv',
                min_Q_value_and_days = c(0.0001, 30), # what is the minimum number of day that must exceed some minimum q (in mm) per WY in order to include a WY for analysis?
                min_num_years = 20, # what is the minimum number of "good" WYs in order to include a watershed for analysis?
-               min_frac_good_data = 0.95 # what % of days in a WY must non-NA in order to include a WY for analysis?
-             ))
+               min_frac_good_data = 0.95), # what % of days in a WY must non-NA in order to include a WY for analysis?
+             format = 'file')
   
   ##### Snotel metrics #####
   
