@@ -24,6 +24,11 @@ p3 <- list(
   
   ###### Process streamflow signatures ######
   
+  # TODO: Enhancement ideas below!
+  #   This one target took about 21 hours to build on Lindsay's machine.
+  #   1. This currently saves a file AND returns an object. Should only do one thing
+  #   2. This function is a wrapper for everything - and is doing a little too 
+  #   much for a single target. Should split apart.
   tar_target(p3_streamflow_signatures,
              process_signatures_from_parquet(
                parquet_file_path = p3_streamflow_data_parquet,
