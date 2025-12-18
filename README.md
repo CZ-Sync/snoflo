@@ -7,3 +7,18 @@
 - 05_joint_metrics: calculate trends and metrics across snow-flow etc 
 - 06_te transfer: entropy analysis 
 - 07_summarize:   summary visuals and tables for evaluation of workflow & analysis 
+
+## Building the pipeline
+
+Before building you will need to:
+
+1. Install `targets` with `install.packages('targets')`.
+1. Go to `_targets.R` and make sure you have all of the packages listed at the top that are used by the pipeline steps.
+1. Authenticate to Google drive with `googledrive::drive_auth()` so that the pipeline targets can download any pre-processed data used as inputs.
+
+To build, run the following:
+
+```r
+library(targets)
+tar_make()
+```
